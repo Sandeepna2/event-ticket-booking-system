@@ -6,8 +6,10 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import Session, sessionmaker
 
+import app.database as app_database
 from app.config import get_settings
 from app.database import Base, get_db
+import app.models  # noqa: F401
 from app.main import app
 
 settings = get_settings()
@@ -16,6 +18,7 @@ test_engine = create_engine(
     settings.test_database_url,
     pool_pre_ping=True,
 )
+app_database.engine = test_engine
 TestingSessionLocal = sessionmaker(
     autocommit=False,
     autoflush=False,

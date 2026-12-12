@@ -4,14 +4,17 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app import database
 from app.config import get_settings
-from app.database import Base, engine
+from app.database import Base
+import app.models  # noqa: F401
+from app.routers import auth
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     """Ensure database tables exist on application startup."""
-    Base.metadata.create_all(bind=engine)
+    Base.metadata.create_all(bind=database.engine)
     yield
 
 
@@ -32,6 +35,8 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    application.include_router(auth.router)
 
     @application.get("/api/health", tags=["Health"])
     def health_check() -> dict[str, str]:
