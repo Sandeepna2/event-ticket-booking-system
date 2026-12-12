@@ -255,3 +255,23 @@ def test_cannot_cancel_booking_after_event_starts(
     resp = client.post(f"/api/bookings/{booking['id']}/cancel", headers=user_headers)
     assert resp.status_code == 400
     assert "started" in resp.json()["detail"].lower() or "past" in resp.json()["detail"].lower()
+
+
+def test_booking_and_add_seats_return_404_for_missing_resources(
+    client: TestClient,
+    user_headers: dict[str, str],
+    admin_headers: dict[str, str],
+) -> None:
+    """Missing event or booking IDs return clear 404 Not Found responses."""
+    assert (
+        client.post("/api/events/99999/book", json={"tickets": 1}, headers=user_headers).status_code
+        == 404
+    )
+    assert (
+        client.post(
+            "/api/events/99999/add-seats", json={"seats": 10}, headers=admin_headers
+        ).status_code
+        == 404
+    )
+    assert client.post("/api/bookings/99999/cancel", headers=user_headers).status_code == 404
+

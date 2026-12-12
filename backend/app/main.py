@@ -8,7 +8,7 @@ from app import database
 from app.config import get_settings
 from app.database import Base
 import app.models  # noqa: F401
-from app.routers import auth, events
+from app.routers import auth, bookings, events
 
 
 @asynccontextmanager
@@ -38,6 +38,7 @@ def create_app() -> FastAPI:
 
     application.include_router(auth.router)
     application.include_router(events.router)
+    application.include_router(bookings.router)
 
     @application.get("/api/health", tags=["Health"])
     def health_check() -> dict[str, str]:
