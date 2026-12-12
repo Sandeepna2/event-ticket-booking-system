@@ -156,7 +156,9 @@ export default function AuthScreen({ onAuthenticate }) {
                 <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
                 <input
                   id="auth-email"
+                  name="email"
                   type="email"
+                  autoComplete="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -174,7 +176,9 @@ export default function AuthScreen({ onAuthenticate }) {
                 <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
                 <input
                   id="auth-password"
+                  name="password"
                   type="password"
+                  autoComplete={mode === "login" ? "current-password" : "new-password"}
                   required
                   minLength={mode === "register" ? 6 : 1}
                   value={password}
