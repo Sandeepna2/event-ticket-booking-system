@@ -3,7 +3,7 @@
 A full-stack Event Ticket Booking System built using **Test-Driven Development (TDD)** with **Python (FastAPI)**, **PostgreSQL**, **React**, and **Tailwind CSS**.
 
 Users can register, sign in with JWT authentication, browse and search upcoming events, book tickets with atomic seat validation, view and cancel eligible bookings, and—for administrators—create, update, delete, and add seats to events.
-
+ 
 ---
 
 ## Tech Stack
