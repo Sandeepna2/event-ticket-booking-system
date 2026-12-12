@@ -17,13 +17,13 @@ def seed_database() -> None:
         demo_users = [
             {
                 "name": "StagePass Admin",
-                "email": "admin@stagepass.io",
+                "email": "admin@gmail.com",
                 "password": "AdminPass123!",
                 "role": UserRole.ADMIN.value,
             },
             {
-                "name": "Alex Rivera",
-                "email": "alex@stagepass.io",
+                "name": "Sandeep",
+                "email": "sandeep@gmail.com",
                 "password": "UserPass123!",
                 "role": UserRole.USER.value,
             },

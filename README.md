@@ -97,8 +97,8 @@ Seed sample users and events (idempotent):
 python -m app.seed
 ```
 Seeded demo accounts:
-- **Member:** `alex@stagepass.io` / `UserPass123!`
-- **Admin:** `admin@stagepass.io` / `AdminPass123!`
+- **Member:** `sandeep@gmail.com` / `UserPass123!`
+- **Admin:** `admin@gmail.com` / `AdminPass123!`
 
 Start the FastAPI backend server:
 ```bash

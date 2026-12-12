@@ -48,30 +48,6 @@ export default function AuthScreen({ onAuthenticate }) {
             </p>
           </div>
 
-          <div className="mt-8 pt-6 border-t border-white/20 space-y-3">
-            <div className="flex items-center gap-2 text-xs uppercase tracking-wider font-semibold text-indigo-100">
-              <Sparkles className="w-4 h-4" />
-              Quick Demo Credentials
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <button
-                type="button"
-                onClick={() => fillDemo("alex@stagepass.io", "UserPass123!")}
-                className="text-left px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition border border-white/15"
-              >
-                <div className="text-xs font-semibold text-white">Member Demo</div>
-                <div className="text-[11px] text-indigo-100 truncate">alex@stagepass.io</div>
-              </button>
-              <button
-                type="button"
-                onClick={() => fillDemo("admin@stagepass.io", "AdminPass123!")}
-                className="text-left px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition border border-white/15"
-              >
-                <div className="text-xs font-semibold text-white">Admin Demo</div>
-                <div className="text-[11px] text-indigo-100 truncate">admin@stagepass.io</div>
-              </button>
-            </div>
-          </div>
         </div>
 
         {/* Right Form Panel */}
@@ -83,11 +59,10 @@ export default function AuthScreen({ onAuthenticate }) {
                 setMode("login");
                 setError("");
               }}
-              className={`flex-1 py-2 text-sm font-semibold rounded-lg transition ${
-                mode === "login"
+              className={`flex-1 py-2 text-sm font-semibold rounded-lg transition ${mode === "login"
                   ? "bg-white text-slate-900 shadow-sm"
                   : "text-slate-600 hover:text-slate-900"
-              }`}
+                }`}
             >
               Sign In
             </button>
@@ -97,11 +72,10 @@ export default function AuthScreen({ onAuthenticate }) {
                 setMode("register");
                 setError("");
               }}
-              className={`flex-1 py-2 text-sm font-semibold rounded-lg transition ${
-                mode === "register"
+              className={`flex-1 py-2 text-sm font-semibold rounded-lg transition ${mode === "register"
                   ? "bg-white text-slate-900 shadow-sm"
                   : "text-slate-600 hover:text-slate-900"
-              }`}
+                }`}
             >
               Create Account
             </button>
@@ -199,8 +173,8 @@ export default function AuthScreen({ onAuthenticate }) {
                   ? "Signing in..."
                   : "Creating account..."
                 : mode === "login"
-                ? "Sign In"
-                : "Create Account"}
+                  ? "Sign In"
+                  : "Create Account"}
             </button>
           </form>
         </div>
