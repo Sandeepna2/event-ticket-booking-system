@@ -15,6 +15,25 @@ Users can register, sign in with JWT authentication, browse and search upcoming 
 
 ---
 
+## Screenshots
+
+### Authentication (Sign In / Create Account)
+![Authentication Screen](docs/screenshots/auth_screen.png)
+
+### Upcoming Events Dashboard & Search Filters
+![Upcoming Events Dashboard](docs/screenshots/events_dashboard.png)
+
+### Ticket Booking Modal
+![Ticket Booking Modal](docs/screenshots/booking_modal.png)
+
+### My Bookings & Cancellation
+![My Bookings Page](docs/screenshots/my_bookings.png)
+
+### Admin Console (Event & Seat Management)
+![Admin Console](docs/screenshots/admin_console.png)
+
+---
+
 ## Core Features & Business Rules
 
 1. **JWT Authentication & Role-Based Access Control**
@@ -114,25 +133,6 @@ npm install
 npm run dev
 ```
 Open `http://127.0.0.1:5173` in your browser (Vite proxies `/api` requests to `http://127.0.0.1:8000`).
-
----
-
-## Screenshots
-
-### Authentication (Sign In / Create Account)
-![Authentication Screen](docs/screenshots/auth_screen.png)
-
-### Upcoming Events Dashboard & Search Filters
-![Upcoming Events Dashboard](docs/screenshots/events_dashboard.png)
-
-### Ticket Booking Modal
-![Ticket Booking Modal](docs/screenshots/booking_modal.png)
-
-### My Bookings & Cancellation
-![My Bookings Page](docs/screenshots/my_bookings.png)
-
-### Admin Console (Event & Seat Management)
-![Admin Console](docs/screenshots/admin_console.png)
 
 ---
 
