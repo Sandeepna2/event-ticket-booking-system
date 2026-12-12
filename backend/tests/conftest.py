@@ -8,8 +8,10 @@ from sqlalchemy.orm import Session, sessionmaker
 
 import app.database as app_database
 from app.config import get_settings
+from app.core.security import create_access_token, hash_password
 from app.database import Base, get_db
 import app.models  # noqa: F401
+from app.models.user import User, UserRole
 from app.main import app
 
 settings = get_settings()
@@ -62,3 +64,47 @@ def client(db_session: Session) -> Generator[TestClient, None, None]:
     with TestClient(app) as test_client:
         yield test_client
     app.dependency_overrides.clear()
+
+
+@pytest.fixture()
+def regular_user(db_session: Session) -> User:
+    """Create and return a persisted standard user."""
+    user = User(
+        name="Regular User",
+        email="user@example.com",
+        hashed_password=hash_password("UserPass123"),
+        role=UserRole.USER.value,
+    )
+    db_session.add(user)
+    db_session.commit()
+    db_session.refresh(user)
+    return user
+
+
+@pytest.fixture()
+def admin_user(db_session: Session) -> User:
+    """Create and return a persisted admin user."""
+    admin = User(
+        name="Admin User",
+        email="admin@example.com",
+        hashed_password=hash_password("AdminPass123"),
+        role=UserRole.ADMIN.value,
+    )
+    db_session.add(admin)
+    db_session.commit()
+    db_session.refresh(admin)
+    return admin
+
+
+@pytest.fixture()
+def user_headers(regular_user: User) -> dict[str, str]:
+    """Return Authorization headers for the standard user."""
+    token = create_access_token(user_id=regular_user.id, role=regular_user.role)
+    return {"Authorization": f"Bearer {token}"}
+
+
+@pytest.fixture()
+def admin_headers(admin_user: User) -> dict[str, str]:
+    """Return Authorization headers for the admin user."""
+    token = create_access_token(user_id=admin_user.id, role=admin_user.role)
+    return {"Authorization": f"Bearer {token}"}
