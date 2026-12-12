@@ -1,4 +1,4 @@
-# StagePass — Event Ticket Booking System
+# TDD Kata: Event Ticket Booking System
 
 A full-stack Event Ticket Booking System built using **Test-Driven Development (TDD)** with **Python (FastAPI)**, **PostgreSQL**, **React**, and **Tailwind CSS**.
 
