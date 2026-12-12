@@ -1,5 +1,6 @@
 """SQLAlchemy ORM models package."""
 
+from app.models.event import Event
 from app.models.user import User, UserRole
 
-__all__ = ["User", "UserRole"]
+__all__ = ["Event", "User", "UserRole"]
